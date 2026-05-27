@@ -5,3 +5,6 @@ mlruns/
 mlflow.db
 embeddings/
 .vscode/
+.venv/
+logs/
+reports/
