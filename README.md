@@ -171,12 +171,8 @@ RAGproject/
 ├── app/
 ├── embeddings/
 ├── knowledge_graph/
-├── logs/
 ├── main_pipeline/
 ├── memory/
-├── pipelines/
-├── reports/
-├── retrieval/
 ├── src/
 ├── tools/
 │
