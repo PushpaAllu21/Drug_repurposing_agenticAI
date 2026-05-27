@@ -1,13 +1,5 @@
-from groq import Groq
-import os
-import json
-
-from dotenv import load_dotenv
-
-load_dotenv()
-
-client = Groq(
-    api_key=os.getenv("GROQ_API_KEY")
+from src.biomedical_ner import (
+    extract_biomedical_entities
 )
 
 
@@ -17,110 +9,34 @@ def entity_extraction_agent(retrieved_docs):
 
     for item in retrieved_docs:
 
-        
-        # RETRIEVED DOCUMENT
-        
-
         doc = item["document"]
 
         retrieval_score = item["score"]
 
-        abstract = doc.page_content
+        text = doc.page_content
 
         metadata = doc.metadata
 
-        title = metadata.get(
-            "title",
-            "Unknown Title"
+        entities = extract_biomedical_entities(
+            text
         )
-
-        pmid = metadata.get(
-            "pmid",
-            "Unknown PMID"
-        )
-
-        
-        # ENTITY EXTRACTION PROMPT
-        
-
-        prompt = f"""
-        Extract biomedical entities.
-
-        Return ONLY valid JSON.
-
-        Format:
-
-        {{
-          "drugs": [],
-          "proteins": [],
-          "genes": [],
-          "diseases": [],
-          "pathways": []
-        }}
-
-        Text:
-        {abstract}
-        """
-
-        
-        # LLM CALL
-        
-
-        response = client.chat.completions.create(
-            model="llama-3.1-8b-instant",
-            messages=[
-                {
-                    "role": "user",
-                    "content": prompt
-                }
-            ]
-        )
-
-        raw_output = (
-            response
-            .choices[0]
-            .message
-            .content
-        )
-
-        # SAFE JSON PARSING
-        
-
-        try:
-
-            parsed = json.loads(raw_output)
-
-        except Exception as e:
-
-            print(
-                f"JSON parsing failed for PMID {pmid}"
-            )
-
-            parsed = {
-                "drugs": [],
-                "proteins": [],
-                "genes": [],
-                "diseases": [],
-                "pathways": []
-            }
-
-        # STORE RESULTS
-        
 
         extracted_entities.append({
 
-            "title": title,
+            "title": metadata.get(
+                "title",
+                ""
+            ),
 
-            "pmid": pmid,
+            "pmid": metadata.get(
+                "pmid",
+                ""
+            ),
 
-            "retrieval_score": retrieval_score,
+            "retrieval_score":
+                retrieval_score,
 
-            "entities": parsed
+            "entities": entities
         })
-
-    print(
-        f"Entity extraction completed: "
-        f"{len(extracted_entities)} documents"
-    )
 
     return extracted_entities
