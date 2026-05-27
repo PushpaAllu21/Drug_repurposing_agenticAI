@@ -1,251 +1,329 @@
-# Research Assistant using RAG
+# 🧬 Retrieval-Augmented Agentic Biomedical AI System
 
-An AI-powered literature assistant that retrieves scientific papers from PubMed and generates evidence-based answers using Retrieval-Augmented Generation (RAG), hybrid retrieval, and LLM-powered comparative analysis.
+An AI-powered biomedical research assistant for **drug repurposing research** using:
+
+- Hybrid Retrieval (Vector Search + BM25)
+- Agentic AI Workflow
+- Knowledge Graph Reasoning
+- Biomedical NLP
+- Evidence-Grounded Hypothesis Generation
 
 ---
 
-# Features
+# 🚀 Project Overview
 
-- PubMed paper ingestion
+This project combines:
+
+## Stage 1 — Retrieval-Augmented Generation (RAG)
+
+- PubMed literature retrieval
 - Biomedical document chunking
-- Semantic embeddings using Hugging Face
+- Embedding generation
 - FAISS vector database
-- Hybrid retrieval:
-  - Semantic Search
-  - BM25 Keyword Retrieval
-  - Cross-Encoder Reranking
-- Source-grounded answers with PMIDs
-- Comparative multi-paper analysis
-- Streamlit interactive UI
-- Biomedical literature intelligence pipeline
+- Hybrid retrieval using BM25 + vector search
+
+with
+
+## Stage 2 — Agentic Biomedical Intelligence
+
+- Multi-agent workflow orchestration
+- Biomedical entity extraction
+- Knowledge graph construction
+- Pathway analysis
+- Drug matching
+- Hypothesis generation
+- Validation and reporting
+
+The system analyzes biomedical literature and generates evidence-grounded drug repurposing insights.
 
 ---
 
-# Tech Stack
-
-- Python
-- LangChain
-- HuggingFace Embeddings
-- FAISS
-- BM25
-- Streamlit
-- Groq API
-- PubMed API
-- NLP / RAG Architecture
-
----
-
-# Project Architecture
+# 🧠 Final Architecture
 
 ```text
 User Query
     ↓
-PubMed Paper Fetching
+Hybrid Retrieval Pipeline
     ↓
-Document Chunking
+Top Biomedical Evidence Chunks
     ↓
-Embedding Generation
+Biomedical Entity Extraction
     ↓
-FAISS Vector Database
+Knowledge Graph Construction
     ↓
-Hybrid Retrieval
-(Semantic + BM25 + Reranking)
+Pathway Analysis
     ↓
-Source-Grounded Retrieval
+Drug Matching
     ↓
-Comparative Biomedical Analysis
+Hypothesis Generation
     ↓
-LLM Generated Answer
+Validation
+    ↓
+Final Biomedical Report
 ```
 
 ---
 
-# Project Structure
+# ⚙️ Features
+
+## 🔍 Hybrid Retrieval
+
+- FAISS vector search
+- BM25 keyword retrieval
+- Evidence ranking
+- Semantic biomedical retrieval
+
+---
+
+## 🤖 Agentic Workflow
+
+The project contains multiple AI agents:
+
+- Planner Agent
+- Literature Agent
+- Entity Extraction Agent
+- Pathway Analysis Agent
+- Drug Matching Agent
+- Hypothesis Agent
+- Validation Agent
+- Report Agent
+
+---
+
+## 🕸️ Biomedical Knowledge Graph
+
+The system builds a biomedical graph connecting:
+
+- Drugs
+- Diseases
+- Proteins
+- Genes
+- Pathways
+
+with confidence-aware relationships.
+
+---
+
+## 🧬 Biomedical NLP
+
+The project supports biomedical entity extraction for:
+
+- Drugs
+- Genes
+- Diseases
+- Proteins
+- Pathways
+
+from PubMed literature.
+
+---
+
+## 💊 Drug Repurposing Intelligence
+
+The system generates:
+
+- candidate drugs
+- pathway associations
+- biological mechanisms
+- evidence-grounded hypotheses
+- validation summaries
+
+for biomedical research exploration.
+
+---
+
+# 🏗️ Tech Stack
+
+## AI / NLP
+
+- Python
+- LangChain
+- Transformers
+- Groq LLM API
+
+## Retrieval
+
+- FAISS
+- BM25
+- Sentence Transformers
+
+## Knowledge Graph
+
+- NetworkX
+
+## Frontend
+
+- Streamlit
+
+## Data Sources
+
+- PubMed APIs
+- Biomedical literature
+
+---
+
+# 📁 Project Structure
 
 ```text
 RAGproject/
 │
+├── agents/
 ├── app/
-│   └── streamlit_app.py
-│
-├── src/
-│   ├── ingestion.py
-│   ├── preprocessing.py
-│   ├── embedding.py
-│   ├── hybrid_retrieval.py
-│   ├── comparative_analysis.py
-│   ├── rag_pipeline.py
-│   └── main.py
-│
 ├── embeddings/
-├── documents.pkl
+├── knowledge_graph/
+├── logs/
+├── main_pipeline/
+├── memory/
+├── pipelines/
+├── reports/
+├── retrieval/
+├── src/
+├── tools/
+│
 ├── requirements.txt
-└── .env
+├── README.md
+├── .env
+└── .gitignore
 ```
 
 ---
 
-# Installation
+# ⚡ Installation
 
-## 1. Clone Repository
+## Clone Repository
 
 ```bash
-git clone <your-repo-url>
-cd RAGproject
+git clone https://github.com/YOUR_USERNAME/Drug_repurposing_agenticAI.git
+```
+
+```bash
+cd Drug_repurposing_agenticAI
 ```
 
 ---
 
-## 2. Create Virtual Environment
+## Create Virtual Environment
 
 ### Windows
 
 ```bash
 python -m venv .venv
+```
+
+```bash
 .venv\Scripts\activate
 ```
 
-### Linux/Mac
+---
+
+## Install Dependencies
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
 ---
 
-# Install Dependencies
-
-```bash
-python -m pip install \
-langchain \
-langchain-core \
-langchain-community \
-langchain-text-splitters \
-sentence-transformers \
-faiss-cpu \
-rank-bm25 \
-streamlit \
-groq \
-python-dotenv
-```
-
----
-
-# Environment Variables
+# 🔑 Environment Variables
 
 Create a `.env` file:
 
-```text
-GROQ_API_KEY=your_groq_api_key
+```env
+GROQ_API_KEY=your_api_key_here
 ```
-
-Get API key from:
-
-https://console.groq.com
 
 ---
 
-# Run Streamlit App
+# ▶️ Run Agentic Pipeline
 
 ```bash
-python -m streamlit run app/streamlit_app.py
+python -m main_pipeline.stage2_agentic_pipeline
 ```
 
 ---
 
-# Example Queries
+# 🌐 Run Streamlit App
 
-## Research Topic
+```bash
+streamlit run app/streamlit_app.py
+```
+
+---
+
+# 📊 Example Workflow
+
+Input:
 
 ```text
-PARP inhibitors AND cancer AND DNA repair
+Suggest repurposing candidates for pancreatic cancer
 ```
 
-## Biomedical Question
+Output:
 
-```text
-Compare PARP inhibitor outcomes in BRCA mutated cancers
-```
-
----
-
-# Key Features Explained
-
-## Hybrid Retrieval
-
-Combines:
-- Semantic Vector Search
-- BM25 Keyword Search
-- Cross-Encoder Reranking
-
-Improves retrieval accuracy for biomedical terminology.
+- Retrieved biomedical evidence
+- Extracted entities
+- Knowledge graph relationships
+- Pathway analysis
+- Candidate drugs
+- Evidence-grounded hypotheses
+- Final biomedical report
 
 ---
 
-## Source-Grounded Answers
+# 📈 Current Capabilities
 
-Generated responses include:
-- PMID references
-- retrieved evidence
-- paper metadata
-
-Improves explainability and trustworthiness.
-
----
-
-## Comparative Analysis
-
-The system can:
-- compare multiple studies
-- identify similarities
-- identify contradictions
-- summarize mechanisms
-- synthesize biomedical findings
+✅ Hybrid Retrieval  
+✅ Biomedical RAG  
+✅ Agentic AI Workflow  
+✅ Knowledge Graph Reasoning  
+✅ Drug Repurposing Analysis  
+✅ Biomedical Entity Extraction  
+✅ Evidence Grounding  
+✅ Streamlit UI  
 
 ---
 
-# Future Improvements
+# 🔮 Future Improvements
 
-- Regulatory guideline ingestion
-- Pharmacovigilance analysis
-- Clinical trial protocol analysis
-- Knowledge graph integration
-- RAG evaluation metrics
-- PDF ingestion
-- Multi-agent biomedical AI system
-
----
-
-# Example Output
-
-```text
-PARP inhibitors impair DNA repair mechanisms by
-blocking single-strand break repair pathways.
-
-Studies suggest improved progression-free survival
-in BRCA-mutated ovarian cancer patients.
-
-Sources:
-PMID: 123456
-PMID: 789101
-```
+- Neo4j graph database
+- Clinical trial integration
+- BioBERT / SciSpacy NER
+- LangGraph orchestration
+- Graph-guided retrieval
+- DrugBank integration
+- Advanced evidence ranking
+- Multi-agent memory systems
 
 ---
 
-# Learning Outcomes
+# 🎯 Learning Outcomes
 
-This project demonstrates:
+This project helped explore:
+
 - Retrieval-Augmented Generation (RAG)
-- Hybrid Retrieval Systems
+- Agentic AI systems
 - Biomedical NLP
-- Vector Databases
-- LLM Integration
-- Streamlit Deployment
-- Evidence-Grounded AI Systems
+- Knowledge Graphs
+- Hybrid Retrieval
+- Evidence-grounded reasoning
+- Workflow orchestration
+- Drug repurposing research pipelines
 
 ---
 
-# Author
+# 📌 Disclaimer
+
+This project is intended for:
+- educational purposes
+- AI research exploration
+- biomedical literature analysis
+
+It is NOT a clinical decision-making system.
+
+---
+
+# 👨‍💻 Author
 
 Pushpa Allu
+
+Biomedical AI | Agentic AI | RAG Systems | Knowledge Graphs
