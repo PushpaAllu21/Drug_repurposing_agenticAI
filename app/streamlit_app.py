@@ -1,3 +1,14 @@
+import sys
+import os
+
+sys.path.append(
+    os.path.abspath(
+        os.path.join(
+            os.path.dirname(__file__),
+            ".."
+        )
+    )
+)
 import streamlit as st
 
 from agents.literature_agent import literature_agent
@@ -101,8 +112,16 @@ if run_button:
     ):
 
         retrieved_chunks = literature_agent(
-            user_query
+        user_query
+    )
+
+        if not retrieved_chunks:
+
+            st.error(
+            "No biomedical evidence retrieved."
         )
+
+        st.stop()
 
     st.success("Retrieval Complete")
 

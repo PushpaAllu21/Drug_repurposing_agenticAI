@@ -1,19 +1,48 @@
-from langchain_community.embeddings import HuggingFaceEmbeddings
-from langchain_community.vectorstores import FAISS
-import pickle
+import os
+from langchain_community.embeddings import (
+    HuggingFaceEmbeddings
+)
+
+from langchain_community.vectorstores import (
+    FAISS
+)
 
 
 def create_vector_store(documents):
 
+    if not documents:
+
+        raise ValueError(
+            "No documents provided "
+            "for embedding"
+        )
+
     embedding = HuggingFaceEmbeddings(
+
         model_name="all-MiniLM-L6-v2"
     )
 
-    db = FAISS.from_documents(documents, embedding)
+    if os.path.exists("embeddings/index.faiss"):
 
-    db.save_local("embeddings/")
+        db = FAISS.load_local(
 
-    with open("documents.pkl", "wb") as f:
-        pickle.dump(documents, f)
+        "embeddings",
+
+        embedding,
+
+        allow_dangerous_deserialization=True
+    )
+
+    else:
+
+        db = FAISS.from_documents(
+
+        documents,
+
+        embedding
+    )
+
+    db.save_local("embeddings")
+
 
     return db
